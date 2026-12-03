@@ -935,9 +935,18 @@
       width: 100%;
       max-width: 640px;
       max-height: 90vh;
+      max-height: 90dvh;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -952,6 +961,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .modal-title {
@@ -976,7 +986,10 @@
 
     .modal-body {
       padding: 18px 20px;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-footer {
@@ -986,6 +999,7 @@
       justify-content: flex-end;
       gap: 8px;
       background: var(--surface-soft);
+      flex-shrink: 0;
     }
 
     /* Form Controls */
@@ -2317,6 +2331,8 @@
       }
 
       openModal("promoModal");
+      const modalBody = document.querySelector("#promoModal .modal-body");
+      if (modalBody) modalBody.scrollTop = 0;
       setTimeout(() => {
         if (focusPhoto) {
           document.getElementById("photoSectionAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
