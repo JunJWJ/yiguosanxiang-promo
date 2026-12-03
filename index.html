@@ -127,6 +127,39 @@
       border: 1px solid #fecdd3;
     }
 
+    .sync-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: #f5f5f4;
+      color: var(--text-secondary);
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .sync-pill.synced {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .sync-pill.syncing {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .sync-pill.error {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
     .topbar-actions {
       display: flex;
       align-items: center;
@@ -1138,11 +1171,13 @@
           </div>
           <div class="brand-sub">
             員工活動速查表 ｜ 今天：<span id="todayDisplay"></span>
+            <span id="syncStatusPill" class="sync-pill">💾 本機模式</span>
           </div>
         </div>
       </div>
 
       <div class="topbar-actions">
+        <button type="button" id="refreshSyncBtn" class="btn btn-sm" style="display:none;" onclick="pullFromSheet({ silent: false })">🔄 同步最新</button>
         <button type="button" class="btn btn-sm" onclick="window.print()">🖨️ 列印總表</button>
         <button type="button" id="adminToggleBtn" class="btn btn-primary btn-sm" onclick="handleAdminToggle()">🔒 管理員登入</button>
       </div>
@@ -1152,10 +1187,10 @@
   <main class="container">
     <!-- Admin Toolbar -->
     <section id="adminBar" class="admin-bar">
-      <div class="admin-bar-info">🔓 管理員模式：可新增、修改、刪除活動與設定全店鐵則</div>
+      <div class="admin-bar-info">🔓 管理員模式：新增或修改後會自動同步至 Google 試算表</div>
       <div class="admin-bar-actions">
         <button type="button" class="btn btn-primary btn-sm" onclick="openPromoModal()">➕ 新增活動</button>
-        <button type="button" class="btn btn-sm" onclick="openSettingsModal()">⚙️ 店名／鐵則／備份</button>
+        <button type="button" class="btn btn-sm" onclick="openSettingsModal()">⚙️ 試算表同步／設定</button>
         <button type="button" class="btn btn-sm" onclick="lockAdmin()">🔒 鎖定管理</button>
       </div>
     </section>
@@ -1208,7 +1243,7 @@
 
     <div class="footer-note">
       系統會依今日日期自動判定活動狀態：<strong>進行中 → 即將開始 → 已失效（自動排在最後並保留查閱）</strong>。<br />
-      修改紀錄儲存於本機瀏覽器，如需同步至其他裝置請由管理員使用「同步備份」匯出／匯入。
+      <span id="footerSyncHint">已支援 Google 試算表雙向同步；尚未綁定網址前將暫存於本機瀏覽器。</span>
     </div>
   </main>
 
@@ -1374,6 +1409,34 @@
         <button type="button" class="modal-close" onclick="closeModal('settingsModal')">✕</button>
       </div>
       <div class="modal-body">
+        <div class="field-box ops" style="margin-bottom:18px;">
+          <div class="field-label">☁️ Google 試算表雙向即時同步</div>
+          <p class="form-hint" style="margin-bottom:8px;">
+            貼上試算表 Apps Script 部署後的網頁應用程式網址（<code>https://script.google.com/macros/s/.../exec</code>），即可達成店長修改、全店手機即時同步。
+          </p>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input
+              type="url"
+              id="sSyncUrl"
+              class="form-control"
+              placeholder="https://script.google.com/macros/s/.../exec"
+            />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveSyncUrl()">儲存並連線</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="pullFromSheet({ silent: false })">⬇️ 從試算表拉取最新</button>
+            <button type="button" class="btn btn-sm" onclick="pushToSheet({ manual: true })">⬆️ 推送目前資料至試算表</button>
+            <button type="button" class="btn btn-sm" onclick="copyShareSyncLink()">📋 複製員工免設定連結</button>
+            <a
+              href="https://docs.google.com/spreadsheets/d/13W6UCLggbDb0oIzbLH9LS6CgiVAHkB8nCfWtGCn1WAE/edit"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-sm"
+              style="text-decoration:none;"
+            >📊 開啟 Google 試算表</a>
+          </div>
+        </div>
+
         <div class="form-group" style="margin-bottom:16px;">
           <label class="form-label" for="sStoreName">店面名稱</label>
           <div style="display:flex; gap:8px;">
@@ -1438,6 +1501,9 @@
     const STORAGE_KEY = "yiguo_flagship_promos_v2";
     const STORE_NAME_KEY = "yiguo_flagship_store_name_v1";
     const HOUSE_RULES_KEY = "yiguo_flagship_house_rules_v1";
+    const SYNC_URL_KEY = "yiguo_flagship_sync_url_v1";
+    // 部署完 Google Apps Script 後，可將 .../exec 網址填在這裡，全體員工開啟即自動同步
+    const DEFAULT_SYNC_URL = "";
     const DEFAULT_STORE_NAME = "一鍋三饗 旗艦店";
     const DEFAULT_HOUSE_RULES =
       "全店優惠原則上不併用｜折扣後皆另計原價 10% 服務費｜酒類限滿 18 歲兌換｜遇爭議請直接請值班主管協助";
@@ -1484,11 +1550,49 @@
     let promos = [];
     let storeName = DEFAULT_STORE_NAME;
     let houseRules = DEFAULT_HOUSE_RULES;
+    let syncUrl = "";
     let isAdmin = false;
     let statusFilter = "all";
     let searchQuery = "";
 
+    function isValidAppsScriptUrl(url) {
+      return typeof url === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/i.test(url.trim());
+    }
+
+    function setSyncPill(state, text) {
+      const pill = document.getElementById("syncStatusPill");
+      const refreshBtn = document.getElementById("refreshSyncBtn");
+      const footerHint = document.getElementById("footerSyncHint");
+      if (!pill) return;
+
+      pill.className = "sync-pill" + (state ? " " + state : "");
+      pill.textContent = text;
+      refreshBtn.style.display = syncUrl ? "inline-flex" : "none";
+
+      if (footerHint) {
+        footerHint.textContent = syncUrl
+          ? "已連線 Google 試算表雙向同步：開啟自動讀取最新活動，管理員修改會自動寫回試算表。"
+          : "已支援 Google 試算表雙向同步；尚未綁定 Apps Script 網址前將暫存於本機瀏覽器。";
+      }
+    }
+
     function loadState() {
+      // 檢查網址是否帶有 ?sync=<AppsScriptUrl>
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramSync = params.get("sync");
+        if (paramSync && isValidAppsScriptUrl(paramSync)) {
+          localStorage.setItem(SYNC_URL_KEY, paramSync.trim());
+        }
+      } catch (_) {}
+
+      const savedSync = (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+      syncUrl = isValidAppsScriptUrl(savedSync)
+        ? savedSync
+        : isValidAppsScriptUrl(DEFAULT_SYNC_URL)
+          ? DEFAULT_SYNC_URL.trim()
+          : "";
+
       try {
         const savedPromos = localStorage.getItem(STORAGE_KEY);
         if (savedPromos) {
@@ -1517,6 +1621,88 @@
 
       const savedRules = localStorage.getItem(HOUSE_RULES_KEY);
       houseRules = savedRules !== null ? savedRules : DEFAULT_HOUSE_RULES;
+
+      setSyncPill(syncUrl ? "syncing" : "", syncUrl ? "☁️ 準備同步…" : "💾 本機模式");
+    }
+
+    async function pullFromSheet({ silent = false } = {}) {
+      if (!syncUrl) {
+        if (!silent) showToast("尚未設定 Google 試算表同步網址");
+        return false;
+      }
+      setSyncPill("syncing", "⏳ 同步中…");
+      try {
+        const sep = syncUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${syncUrl}${sep}t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "回傳格式錯誤");
+        }
+
+        if (typeof data.storeName === "string" && data.storeName.trim()) {
+          storeName = data.storeName.trim();
+        }
+        if (typeof data.houseRules === "string") {
+          houseRules = data.houseRules;
+        }
+        if (Array.isArray(data.promos)) {
+          promos = data.promos;
+        }
+
+        saveState();
+        render();
+
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        setSyncPill("synced", `☁️ 已同步 ${hhmm}`);
+        if (!silent) showToast(`已從試算表同步最新 ${promos.length} 筆活動`);
+        return true;
+      } catch (err) {
+        setSyncPill("error", "⚠️ 同步失敗（本機快取）");
+        if (!silent) {
+          alert("讀取 Google 試算表失敗：" + err.message + "\n請確認 Apps Script 已部署為「所有人皆可存取」。");
+        }
+        return false;
+      }
+    }
+
+    async function pushToSheet({ manual = false } = {}) {
+      if (!syncUrl) {
+        if (manual) showToast("尚未設定 Google 試算表同步網址");
+        return false;
+      }
+      setSyncPill("syncing", "⏳ 上傳試算表中…");
+      try {
+        const res = await fetch(syncUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            pin: ADMIN_PIN,
+            storeName,
+            houseRules,
+            promos
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "寫入失敗");
+        }
+
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        setSyncPill("synced", `☁️ 已同步 ${hhmm}`);
+        showToast("☁️ 已同步至 Google 試算表");
+        return true;
+      } catch (err) {
+        setSyncPill("error", "⚠️ 雲端寫入失敗");
+        alert("已暫存於本機，但寫入 Google 試算表失敗：\n" + err.message);
+        return false;
+      }
     }
 
     function saveState() {
@@ -2022,7 +2208,14 @@
       setFormPhoto("");
     }
 
-    function compressImageFile(file, maxEdge = 960, quality = 0.78) {
+    function compressImageFile(file) {
+      // 為了完整相容 Google 試算表單一儲存格 50,000 字元上限，自動逐步壓縮至 44,000 字元以內
+      const attempts = [
+        { maxEdge: 720, quality: 0.72 },
+        { maxEdge: 600, quality: 0.62 },
+        { maxEdge: 480, quality: 0.52 },
+        { maxEdge: 380, quality: 0.45 }
+      ];
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("讀取圖片失敗"));
@@ -2030,21 +2223,26 @@
           const img = new Image();
           img.onerror = () => reject(new Error("不支援的圖片格式"));
           img.onload = () => {
-            let { width, height } = img;
-            if (width > maxEdge || height > maxEdge) {
-              const scale = Math.min(maxEdge / width, maxEdge / height);
-              width = Math.round(width * scale);
-              height = Math.round(height * scale);
+            let result = null;
+            for (const cfg of attempts) {
+              let { width, height } = img;
+              if (width > cfg.maxEdge || height > cfg.maxEdge) {
+                const scale = Math.min(cfg.maxEdge / width, cfg.maxEdge / height);
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              const dataUrl = canvas.toDataURL("image/jpeg", cfg.quality);
+              result = { dataUrl, width, height };
+              if (dataUrl.length <= 44000) break;
             }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(img, 0, 0, width, height);
-            const compressed = canvas.toDataURL("image/jpeg", quality);
-            resolve({ dataUrl: compressed, width, height });
+            resolve(result);
           };
           img.src = reader.result;
         };
@@ -2176,6 +2374,7 @@
       showToast(id ? "已更新活動內容" : "已新增活動");
       closeModal("promoModal");
       render();
+      if (syncUrl) pushToSheet();
     }
 
     function deletePromo(id) {
@@ -2188,15 +2387,53 @@
       saveState();
       render();
       showToast("已刪除活動");
+      if (syncUrl) pushToSheet();
     }
 
     function openSettingsModal(focusRules = false) {
       if (!requireAdmin()) return;
+      document.getElementById("sSyncUrl").value = syncUrl;
       document.getElementById("sStoreName").value = storeName;
       document.getElementById("sHouseRules").value = houseRules;
       openModal("settingsModal");
       if (focusRules) {
         setTimeout(() => document.getElementById("sHouseRules").focus(), 60);
+      }
+    }
+
+    async function saveSyncUrl() {
+      if (!requireAdmin()) return;
+      const val = document.getElementById("sSyncUrl").value.trim();
+      if (!val) {
+        syncUrl = "";
+        localStorage.removeItem(SYNC_URL_KEY);
+        setSyncPill("", "💾 本機模式");
+        showToast("已清除雲端同步網址，切回本機模式");
+        return;
+      }
+      if (!isValidAppsScriptUrl(val)) {
+        alert("網址格式不正確！\n應為 https://script.google.com/macros/s/.../exec");
+        return;
+      }
+      syncUrl = val;
+      localStorage.setItem(SYNC_URL_KEY, syncUrl);
+      await pullFromSheet({ silent: false });
+    }
+
+    function copyShareSyncLink() {
+      if (!syncUrl) {
+        alert("請先貼上並儲存 Apps Script 同步網址，再複製員工專用連結。");
+        return;
+      }
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const link = `${base}?sync=${encodeURIComponent(syncUrl)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(
+          () => showToast("已複製員工專用同步連結！可直接貼到群組"),
+          () => prompt("請複製以下連結給員工：", link)
+        );
+      } else {
+        prompt("請複製以下連結給員工：", link);
       }
     }
 
@@ -2211,6 +2448,7 @@
       if (saveState()) {
         render();
         showToast("已更新店面名稱");
+        if (syncUrl) pushToSheet();
       }
     }
 
@@ -2220,6 +2458,7 @@
       if (saveState()) {
         render();
         showToast("已更新全店共用鐵則");
+        if (syncUrl) pushToSheet();
       }
     }
 
@@ -2264,6 +2503,7 @@
             render();
             closeModal("settingsModal");
             showToast(`成功匯入 ${promos.length} 筆活動`);
+            if (syncUrl) pushToSheet();
           }
         } catch (err) {
           alert("匯入失敗：檔案格式不正確");
@@ -2284,6 +2524,7 @@
       render();
       closeModal("settingsModal");
       showToast("已還原預設資料");
+      if (syncUrl) pushToSheet();
     }
 
     function openModal(id) {
@@ -2323,6 +2564,9 @@
     // Init
     loadState();
     render();
+    if (syncUrl) {
+      pullFromSheet({ silent: true });
+    }
   </script>
 </body>
 </html>
