@@ -1130,10 +1130,14 @@
       .topbar-actions,
       .search-panel,
       .admin-bar,
+      .admin-pill,
+      .sync-pill,
       .card-admin-actions,
       .house-rules-edit-btn,
       .admin-upload-prompt,
       .ref-photo-zoom-btn,
+      .expired-section,
+      .promo-card.status-expired,
       .footer-note,
       .modal-backdrop,
       .toast {
@@ -1162,9 +1166,6 @@
         border-left: 4px solid #000;
         padding: 10px 12px;
       }
-      .promo-card.status-expired {
-        opacity: 0.65;
-      }
       .field-box {
         background: #fff;
         border: 1px solid #ddd;
@@ -1192,7 +1193,7 @@
 
       <div class="topbar-actions">
         <button type="button" id="refreshSyncBtn" class="btn btn-sm" style="display:none;" onclick="pullFromSheet({ silent: false })">🔄 同步最新</button>
-        <button type="button" class="btn btn-sm" onclick="window.print()">🖨️ 列印總表</button>
+        <button type="button" class="btn btn-sm" onclick="printActiveSummary()">🖨️ 列印總表</button>
         <button type="button" id="adminToggleBtn" class="btn btn-primary btn-sm" onclick="handleAdminToggle()">🔒 管理員登入</button>
       </div>
     </div>
@@ -2117,10 +2118,12 @@
         html += `<div class="card-list">${currentItems.map(buildCardHtml).join("")}</div>`;
       }
       if (expiredItems.length) {
+        html += `<div class="expired-section">`;
         if (currentItems.length || statusFilter === "all") {
           html += `<div class="section-divider">已失效活動（時間已過，僅供查閱參考）</div>`;
         }
         html += `<div class="card-list">${expiredItems.map(buildCardHtml).join("")}</div>`;
+        html += `</div>`;
       }
 
       container.innerHTML = html;
@@ -2146,6 +2149,39 @@
       updateClearBtn();
       render();
       input.focus();
+    }
+
+    function printActiveSummary() {
+      const hasPrintable = promos.some((p) => getPromoStatus(p).code !== "expired");
+      if (!hasPrintable) {
+        alert("目前沒有「進行中」或「即將開始」的活動可供列印（已失效活動不會印出）。");
+        return;
+      }
+
+      const prevFilter = statusFilter;
+      const prevQuery = searchQuery;
+      const needsRestore = prevFilter !== "all" || prevQuery !== "";
+
+      if (needsRestore) {
+        statusFilter = "all";
+        searchQuery = "";
+        render();
+      }
+
+      let restored = false;
+      const restore = () => {
+        if (restored || !needsRestore) return;
+        restored = true;
+        statusFilter = prevFilter;
+        searchQuery = prevQuery;
+        document.getElementById("searchInput").value = prevQuery;
+        updateClearBtn();
+        setStatusFilter(prevFilter);
+      };
+
+      window.addEventListener("afterprint", restore, { once: true });
+      window.print();
+      setTimeout(restore, 1000);
     }
 
     // Admin & Modals
