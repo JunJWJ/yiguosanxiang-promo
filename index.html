@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>一鍋三饗 旗艦店｜員工活動速查表</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-soft: #faf8f5;
+      --border: #e7e2d8;
+      --border-strong: #d6cfc2;
+      --text: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+
+      --brand: #9f1239;
+      --brand-dark: #881337;
+      --brand-soft: #fff1f2;
+
+      --active-bg: #dcfce7;
+      --active-text: #166534;
+      --active-border: #86efac;
+
+      --upcoming-bg: #dbeafe;
+      --upcoming-text: #1e40af;
+      --upcoming-border: #93c5fd;
+
+      --expired-bg: #f5f5f4;
+      --expired-text: #57534e;
+      --expired-border: #d6d3d1;
+
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+      --shadow-lg: 0 18px 40px rgba(28, 25, 23, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #be123c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.25);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .admin-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid #fecdd3;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #a8a29e;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* Search Panel */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--surface-soft);
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(159, 18, 57, 0.1);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: #e7e5e4;
+      color: #57534e;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 13px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-clear.show {
+      display: grid;
+    }
+
+    .filter-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .tab-count {
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .quick-tags-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    /* Admin Toolbar */
+    .admin-bar {
+      display: none;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-bar.show {
+      display: flex;
+    }
+
+    .admin-bar-info {
+      font-size: 13.5px;
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Header */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    /* Promo Cards */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .promo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--active-text);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .promo-card.status-upcoming {
+      border-left-color: var(--upcoming-text);
+    }
+
+    .promo-card.status-expired {
+      border-left-color: #a8a29e;
+      background: #fafaf9;
+      opacity: 0.78;
+    }
+
+    .promo-card.status-expired:hover {
+      opacity: 0.96;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-active {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border: 1px solid var(--active-border);
+    }
+
+    .badge-upcoming {
+      background: var(--upcoming-bg);
+      color: var(--upcoming-text);
+      border: 1px solid var(--upcoming-border);
+    }
+
+    .badge-expired {
+      background: var(--expired-bg);
+      color: var(--expired-text);
+      border: 1px solid var(--expired-border);
+    }
+
+    .badge-cat {
+      background: #f5f5f4;
+      color: #44403c;
+      border: 1px solid #e7e5e4;
+    }
+
+    .badge-stack-no {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .badge-stack-yes {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-stack-tbd {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .status-expired .card-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .card-date {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-admin-actions {
+      display: none;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    body.admin-unlocked .card-admin-actions {
+      display: flex;
+    }
+
+    .card-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .field-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-box.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .field-box.ops {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .field-box.ops .field-label {
+      color: #334155;
+    }
+
+    .field-box.script-box {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .field-box.script-box .field-label {
+      color: var(--brand-dark);
+    }
+
+    .badge-urgent {
+      background: #ffedd5;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+    }
+
+    .badge-new {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #d8b4fe;
+    }
+
+    .card-meta {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .form-section-title {
+      grid-column: 1 / -1;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--brand);
+      padding-top: 8px;
+      margin-top: 4px;
+      border-top: 1px dashed var(--border-strong);
+      letter-spacing: 0.03em;
+    }
+
+    /* House Rules Pinned Banner */
+    .house-rules-banner {
+      background: linear-gradient(90deg, #fff1f2 0%, #fffbeb 100%);
+      border: 1px solid #fecdd3;
+      border-left: 5px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .house-rules-content {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .house-rules-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .house-rules-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .house-rules-edit-btn {
+      display: none;
+      flex-shrink: 0;
+    }
+
+    body.admin-unlocked .house-rules-edit-btn {
+      display: inline-flex;
+    }
+
+    /* Reference Photo Preview on Card */
+    .field-box.photo-box {
+      background: #fafaf9;
+      border-color: #d6d3d1;
+    }
+
+    .ref-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .ref-photo-thumb {
+      width: 140px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      cursor: zoom-in;
+      background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ref-photo-thumb:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.15);
+    }
+
+    .ref-photo-info {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .ref-photo-caption {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .admin-upload-prompt {
+      display: none;
+      grid-column: 1 / -1;
+      border: 1.5px dashed #d6cfc2;
+      background: #fafaf9;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .admin-upload-prompt:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    body.admin-unlocked .admin-upload-prompt {
+      display: block;
+    }
+
+    /* Upload Box inside Modal */
+    .upload-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upload-preview-wrap {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .upload-preview-wrap.show {
+      display: flex;
+    }
+
+    .upload-preview-img {
+      max-width: 180px;
+      max-height: 120px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      object-fit: contain;
+      background: #fff;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      background: #1c1917;
+      color: #fff;
+      border-radius: 16px;
+      max-width: 92vw;
+      max-height: 92vh;
+      width: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .lightbox-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .lightbox-close {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lightbox-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .lightbox-img {
+      max-width: 86vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #0c0a09;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: #e7e5e4;
+      text-align: center;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field-box.warn .field-label {
+      color: var(--warn-text);
+    }
+
+    .field-value {
+      font-size: 14.5px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .field-value.empty-hint {
+      color: #a8a29e;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    .extra-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .extra-pill {
+      font-size: 12.5px;
+      background: #f5f5f4;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .extra-pill strong {
+      color: var(--text);
+    }
+
+    mark {
+      background: #fef08a;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-sm {
+      max-width: 400px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .modal-close:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-soft);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-label .req {
+      color: var(--brand);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(159, 18, 57, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .pin-input {
+      font-size: 24px;
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-weight: 700;
+      padding: 12px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1c1917;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .card-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        padding: 12px 14px;
+      }
+      .brand-title {
+        font-size: 16.5px;
+      }
+    }
+
+    /* Print Layout (A4 Counter Sheet) */
+    @media print {
+      body {
+        background: #fff;
+        padding-bottom: 0;
+        font-size: 11.5pt;
+      }
+      .topbar {
+        position: static;
+        border-bottom: 2px solid #000;
+      }
+      .topbar-actions,
+      .search-panel,
+      .admin-bar,
+      .card-admin-actions,
+      .house-rules-edit-btn,
+      .admin-upload-prompt,
+      .ref-photo-zoom-btn,
+      .footer-note,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .house-rules-banner {
+        box-shadow: none;
+        background: #fff;
+        border: 1.5px solid #000;
+        border-left: 5px solid #000;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+      }
+      .ref-photo-thumb {
+        max-height: 85px;
+        width: auto;
+      }
+      .container {
+        max-width: 100%;
+        padding: 10px 0 0;
+      }
+      .promo-card {
+        box-shadow: none;
+        break-inside: avoid;
+        border: 1px solid #bbb;
+        border-left: 4px solid #000;
+        padding: 10px 12px;
+      }
+      .promo-card.status-expired {
+        opacity: 0.65;
+      }
+      .field-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">鍋</div>
+        <div>
+          <div class="brand-title">
+            <span id="storeNameDisplay">一鍋三饗 旗艦店</span>
+            <span id="adminStatusBadge" class="admin-pill" style="display:none;">管理模式已解鎖</span>
+          </div>
+          <div class="brand-sub">
+            員工活動速查表 ｜ 今天：<span id="todayDisplay"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" onclick="window.print()">🖨️ 列印總表</button>
+        <button type="button" id="adminToggleBtn" class="btn btn-primary btn-sm" onclick="handleAdminToggle()">🔒 管理員登入</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Admin Toolbar -->
+    <section id="adminBar" class="admin-bar">
+      <div class="admin-bar-info">🔓 管理員模式：可新增、修改、刪除活動與設定全店鐵則</div>
+      <div class="admin-bar-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openPromoModal()">➕ 新增活動</button>
+        <button type="button" class="btn btn-sm" onclick="openSettingsModal()">⚙️ 店名／鐵則／備份</button>
+        <button type="button" class="btn btn-sm" onclick="lockAdmin()">🔒 鎖定管理</button>
+      </div>
+    </section>
+
+    <!-- House Rules Pinned Banner -->
+    <section id="houseRulesBanner" class="house-rules-banner">
+      <div class="house-rules-content">
+        <div class="house-rules-label">📌 全店共用鐵則</div>
+        <div id="houseRulesDisplay" class="house-rules-text"></div>
+      </div>
+      <button type="button" class="btn btn-sm house-rules-edit-btn" onclick="openSettingsModal(true)">✏️ 編輯鐵則</button>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="search-panel">
+      <div class="search-row">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="輸入關鍵字速查（例如：熱紅酒、聖誕、霜淇淋、服務費、POS、併用…）"
+          autocomplete="off"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" title="清除搜尋" onclick="clearSearch()">✕</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="status-tabs" id="statusTabs">
+          <button type="button" class="tab-btn active" data-filter="all" onclick="setStatusFilter('all')">
+            全部 <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-filter="active" onclick="setStatusFilter('active')">
+            🟢 進行中 <span class="tab-count" id="count-active">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-filter="upcoming" onclick="setStatusFilter('upcoming')">
+            🔵 即將開始 <span class="tab-count" id="count-upcoming">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-filter="expired" onclick="setStatusFilter('expired')">
+            ⚫ 已失效 <span class="tab-count" id="count-expired">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-tags" id="quickTags"></div>
+    </section>
+
+    <!-- Promo List -->
+    <section id="promoContainer"></section>
+
+    <div class="footer-note">
+      系統會依今日日期自動判定活動狀態：<strong>進行中 → 即將開始 → 已失效（自動排在最後並保留查閱）</strong>。<br />
+      修改紀錄儲存於本機瀏覽器，如需同步至其他裝置請由管理員使用「同步備份」匯出／匯入。
+    </div>
+  </main>
+
+  <!-- Password Modal -->
+  <div id="pinModal" class="modal-backdrop" onclick="backdropClose(event, 'pinModal')">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">🔒 輸入管理密碼</div>
+        <button type="button" class="modal-close" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <form onsubmit="submitPin(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="pinInput">請輸入 4 位數管理密碼以新增或修改項目</label>
+            <input
+              type="password"
+              id="pinInput"
+              class="form-control pin-input"
+              inputmode="numeric"
+              maxlength="12"
+              placeholder="••••"
+              autocomplete="off"
+              required
+            />
+            <div id="pinError" class="error-msg"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('pinModal')">取消</button>
+          <button type="submit" class="btn btn-primary">確認解鎖</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Promo Modal -->
+  <div id="promoModal" class="modal-backdrop" onclick="backdropClose(event, 'promoModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="promoModalTitle">新增活動</div>
+        <button type="button" class="modal-close" onclick="closeModal('promoModal')">✕</button>
+      </div>
+      <form id="promoForm" onsubmit="savePromo(event)">
+        <div class="modal-body">
+          <input type="hidden" id="promoId" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="fName">活動名稱 <span class="req">*</span></label>
+              <input type="text" id="fName" class="form-control" placeholder="例如：憑卡免費兌換熱紅酒" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fStartDate">開始日期</label>
+              <input type="date" id="fStartDate" class="form-control" />
+              <span class="form-hint">留空代表「即日起」生效</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fEndDate">結束日期（含當日）</label>
+              <input type="date" id="fEndDate" class="form-control" />
+              <span class="form-hint">超過此日期自動標記「已失效」；留空為常態無期限</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fDateText">日期顯示補充（選填）</label>
+              <input type="text" id="fDateText" class="form-control" placeholder="例如：即日起到 12/31、僅限平日午間" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fCategory">活動分類</label>
+              <input type="text" id="fCategory" class="form-control" list="categoryOptions" placeholder="例如：憑券兌換、節日活動、常態優惠" />
+              <datalist id="categoryOptions">
+                <option value="憑券兌換"></option>
+                <option value="節日活動"></option>
+                <option value="限時快閃"></option>
+                <option value="常態優惠"></option>
+                <option value="壽星優惠"></option>
+                <option value="打卡好評"></option>
+                <option value="特約合作"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fContent">活動內容 <span class="req">*</span></label>
+              <textarea id="fContent" class="form-control" placeholder="請寫清楚贈品／折數／達成條件" required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fEligible">適用人員 <span class="req">*</span></label>
+              <textarea id="fEligible" class="form-control" placeholder="例如：持實體兌換卡內用消費之客人、同桌兩位(含)以上…" required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fNotes">注意事項</label>
+              <textarea id="fNotes" class="form-control" placeholder="例如：另計 10% 服務費、不兌換紅酒可換霜淇淋、每桌限用一次…"></textarea>
+            </div>
+
+            <div class="form-section-title">🧾 現場執行與結帳設定</div>
+
+            <div class="form-group">
+              <label class="form-label" for="fStackable">可否與其他優惠併用</label>
+              <select id="fStackable" class="form-control">
+                <option value="待確認">⚠️ 待確認</option>
+                <option value="不可併用">❌ 不可併用</option>
+                <option value="可併用">✅ 可併用</option>
+                <option value="部分可併用">🔸 部分可併用（見注意事項）</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fPosAction">POS 結帳按法</label>
+              <input type="text" id="fPosAction" class="form-control" placeholder="例如：櫃檯打 0 元招待單、全單 9 折按鍵" />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fRedemption">核銷／確認方式</label>
+              <input type="text" id="fRedemption" class="form-control" placeholder="例如：實體卡片需要收回、現場確認聖誕配件" />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fScript">外場推薦話術</label>
+              <textarea id="fScript" class="form-control" style="min-height:58px;" placeholder="一句話讓外場員工輕鬆向客人介紹活動"></textarea>
+            </div>
+
+            <div class="form-section-title" id="photoSectionAnchor">🖼️ 憑券／實體憑證參考照片（選填）</div>
+
+            <div class="form-group full">
+              <div class="upload-box">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" onclick="document.getElementById('fRefImageFile').click()">📷 上傳／拍攝憑證照片</button>
+                  <button type="button" id="removePhotoBtn" class="btn btn-danger btn-sm" style="display:none;" onclick="clearFormPhoto()">🗑️ 移除照片</button>
+                  <input type="file" id="fRefImageFile" accept="image/*" style="display:none;" onchange="handlePhotoFileChange(event)" />
+                </div>
+                <span class="form-hint">手機直接拍照或從相簿選擇，系統會自動壓縮尺寸方便員工快速預覽核對。</span>
+
+                <div id="photoPreviewWrap" class="upload-preview-wrap">
+                  <img id="photoPreviewImg" class="upload-preview-img" alt="憑證預覽" />
+                  <div class="form-hint" id="photoPreviewMeta">已載入參考照片</div>
+                </div>
+              </div>
+              <input type="hidden" id="fRefImageData" />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fRefImageCaption">照片說明（選填）</label>
+              <input type="text" id="fRefImageCaption" class="form-control" placeholder="例如：熱紅酒實體兌換卡樣式（需收回正本）" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('promoModal')">取消</button>
+          <button type="submit" class="btn btn-primary">💾 儲存活動</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="backdropClose(event, 'settingsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ 店面設定、全店鐵則與備份同步</div>
+        <button type="button" class="modal-close" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label" for="sStoreName">店面名稱</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="sStoreName" class="form-control" />
+            <button type="button" class="btn btn-primary" onclick="saveStoreName()">更新店名</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:18px;">
+          <label class="form-label" for="sHouseRules">📌 全店共用鐵則（置頂公告條）</label>
+          <textarea id="sHouseRules" class="form-control" style="min-height:76px;" placeholder="輸入全店共用規範（留空則隱藏公告條）"></textarea>
+          <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveHouseRules()">💾 更新全店鐵則</button>
+          </div>
+        </div>
+
+        <div class="field-box" style="margin-bottom:14px;">
+          <div class="field-label">📦 多裝置同步（匯出／匯入 JSON 備份）</div>
+          <p class="form-hint" style="margin-bottom:10px;">
+            店長在自己手機或櫃檯電腦改好活動（含憑證照片與全店鐵則）後，可「匯出備份檔」傳到員工群組，其他裝置匯入即可同步。
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="exportData()">⬇️ 匯出備份 (.json)</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('importFileInput').click()">⬆️ 匯入備份 (.json)</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importData(event)" />
+          </div>
+        </div>
+
+        <div class="field-box warn">
+          <div class="field-label">⚠️ 還原預設資料</div>
+          <p class="form-hint" style="margin-bottom:10px; color:#92400e;">
+            若測試時改亂了資料，可還原回最初預設的 2 筆活動與全店鐵則。
+          </p>
+          <button type="button" class="btn btn-danger btn-sm" onclick="resetDefaultData()">🔄 還原預設資料</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('settingsModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="backdropClose(event, 'lightboxModal')">
+    <div class="lightbox-modal">
+      <div class="lightbox-header">
+        <div id="lightboxTitle" class="lightbox-title">憑證參考照片</div>
+        <button type="button" class="lightbox-close" onclick="closeModal('lightboxModal')">✕ 關閉</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" class="lightbox-img" alt="憑證放大檢視" />
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ADMIN_PIN = "9003";
+    const LEGACY_STORAGE_KEY = "yiguo_flagship_promos_v1";
+    const STORAGE_KEY = "yiguo_flagship_promos_v2";
+    const STORE_NAME_KEY = "yiguo_flagship_store_name_v1";
+    const HOUSE_RULES_KEY = "yiguo_flagship_house_rules_v1";
+    const DEFAULT_STORE_NAME = "一鍋三饗 旗艦店";
+    const DEFAULT_HOUSE_RULES =
+      "全店優惠原則上不併用｜折扣後皆另計原價 10% 服務費｜酒類限滿 18 歲兌換｜遇爭議請直接請值班主管協助";
+
+    const DEFAULT_PROMOS = [
+      {
+        id: "promo-mulled-wine-2026",
+        name: "憑卡免費兌換熱紅酒",
+        startDate: "",
+        endDate: "2026-12-31",
+        dateText: "即日起到 12/31",
+        category: "憑券兌換",
+        content: "憑本卡至門市內用消費，即免費招待「熱紅酒一杯」（一張卡換一杯）。",
+        eligible: "持本實體兌換卡至門市內用消費之客人（一張卡限換一杯；未滿 18 歲禁止飲酒，請改換霜淇淋）。",
+        notes: "不兌換紅酒可換霜淇淋一支。",
+        stackable: "待確認",
+        posAction: "招待熱紅酒或霜淇淋，櫃檯皆需打「0 元招待單」。",
+        redemption: "一張卡換一杯；實體卡片需要收回。",
+        script: "憑這張卡內用消費可以免費招待一杯熱紅酒喔！不喝紅酒也可以改換一支霜淇淋。",
+        refImage: "",
+        refImageCaption: "",
+        updatedAt: ""
+      },
+      {
+        id: "promo-christmas-dress-2026",
+        name: "聖誕這樣穿整桌享優惠",
+        startDate: "2026-12-25",
+        endDate: "2026-12-27",
+        dateText: "12/25 - 12/27",
+        category: "節日活動",
+        content: "同桌兩位（含）以上符合聖誕穿搭（只要有配件就算），享整桌全單 9 折優惠。",
+        eligible: "同桌兩位（含）以上達低消之內用客人（小朋友／未滿低消者不計入人數）。",
+        notes: "折抵全單；餐點折抵後，另計 10% 服務費。小朋友／未滿低消者不列入兩位穿搭人數計算。",
+        stackable: "待確認",
+        posAction: "折抵全單 9 折（折扣後另計 10% 服務費）。",
+        redemption: "現場確認同桌至少 2 位達低消客人有聖誕穿搭或配件（只要有配件就算符合）。",
+        script: "12/25 到 12/27 同桌只要有兩位以上配戴聖誕配件或穿搭，整桌全單直接享 9 折喔！",
+        refImage: "",
+        refImageCaption: "",
+        updatedAt: ""
+      }
+    ];
+
+    let promos = [];
+    let storeName = DEFAULT_STORE_NAME;
+    let houseRules = DEFAULT_HOUSE_RULES;
+    let isAdmin = false;
+    let statusFilter = "all";
+    let searchQuery = "";
+
+    function loadState() {
+      try {
+        const savedPromos = localStorage.getItem(STORAGE_KEY);
+        if (savedPromos) {
+          const parsed = JSON.parse(savedPromos);
+          promos = Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_PROMOS);
+        } else {
+          // 若舊版 v1 有管理員自行新增的活動，保留下來並套用更新後的 2 筆預設活動
+          const defaultIds = new Set(DEFAULT_PROMOS.map((p) => p.id));
+          let extrasFromLegacy = [];
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyParsed)) {
+              extrasFromLegacy = legacyParsed.filter((p) => p && !defaultIds.has(p.id));
+            }
+          }
+          promos = [...structuredClone(DEFAULT_PROMOS), ...extrasFromLegacy];
+          saveState();
+        }
+      } catch (e) {
+        promos = structuredClone(DEFAULT_PROMOS);
+      }
+
+      const savedName = localStorage.getItem(STORE_NAME_KEY);
+      storeName = savedName && savedName.trim() ? savedName.trim() : DEFAULT_STORE_NAME;
+
+      const savedRules = localStorage.getItem(HOUSE_RULES_KEY);
+      houseRules = savedRules !== null ? savedRules : DEFAULT_HOUSE_RULES;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(promos));
+        localStorage.setItem(STORE_NAME_KEY, storeName);
+        localStorage.setItem(HOUSE_RULES_KEY, houseRules);
+        return true;
+      } catch (e) {
+        alert("儲存空間不足（可能上傳了過多張照片）。請先移除部分舊照片，或先匯出 JSON 備份後再操作。");
+        return false;
+      }
+    }
+
+    function getLocalToday() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function parseLocalDate(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+      const parts = dateStr.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return "";
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      return `${parts[0]}/${parts[1]}/${parts[2]}`;
+    }
+
+    function diffDays(fromDate, toDate) {
+      const msPerDay = 24 * 60 * 60 * 1000;
+      return Math.round((toDate - fromDate) / msPerDay);
+    }
+
+    function getPromoStatus(promo) {
+      const today = getLocalToday();
+      const start = parseLocalDate(promo.startDate);
+      const end = parseLocalDate(promo.endDate);
+
+      if (end && today > end) {
+        return {
+          code: "expired",
+          rank: 2,
+          label: "⚫ 已失效",
+          subLabel: `已結束 ${diffDays(end, today)} 天`
+        };
+      }
+      if (start && today < start) {
+        const days = diffDays(today, start);
+        return {
+          code: "upcoming",
+          rank: 1,
+          label: "🔵 即將開始",
+          subLabel: days === 1 ? "明天開始" : `${days} 天後開始`
+        };
+      }
+      let subLabel = "常態進行中";
+      let isUrgent = false;
+      if (end) {
+        const left = diffDays(today, end);
+        subLabel = left === 0 ? "今天最後一天！" : `剩餘 ${left} 天`;
+        isUrgent = left <= 3;
+      }
+      return {
+        code: "active",
+        rank: 0,
+        label: "🟢 進行中",
+        subLabel,
+        isUrgent
+      };
+    }
+
+    function formatPromoDateRange(promo) {
+      const startDisp = promo.startDate ? formatDisplayDate(promo.startDate) : "即日起";
+      const endDisp = promo.endDate ? formatDisplayDate(promo.endDate) : "無期限";
+      const range = promo.startDate || promo.endDate ? `${startDisp} ～ ${endDisp}` : "常態活動";
+      if (promo.dateText && promo.dateText.trim()) {
+        return `${promo.dateText.trim()}（${range}）`;
+      }
+      return range;
+    }
+
+    function sortPromos(list) {
+      return [...list].sort((a, b) => {
+        const sa = getPromoStatus(a);
+        const sb = getPromoStatus(b);
+        if (sa.rank !== sb.rank) return sa.rank - sb.rank;
+
+        // 進行中：越快到期排越前面，無截止日排在後
+        if (sa.code === "active") {
+          const ea = parseLocalDate(a.endDate);
+          const eb = parseLocalDate(b.endDate);
+          if (ea && eb) return ea - eb;
+          if (ea) return -1;
+          if (eb) return 1;
+          return a.name.localeCompare(b.name, "zh-Hant");
+        }
+
+        // 即將開始：越快開始排越前面
+        if (sa.code === "upcoming") {
+          const sta = parseLocalDate(a.startDate);
+          const stb = parseLocalDate(b.startDate);
+          if (sta && stb) return sta - stb;
+          return a.name.localeCompare(b.name, "zh-Hant");
+        }
+
+        // 已失效：最近剛失效的排前面，方便對照查詢
+        const ea = parseLocalDate(a.endDate);
+        const eb = parseLocalDate(b.endDate);
+        if (ea && eb) return eb - ea;
+        return a.name.localeCompare(b.name, "zh-Hant");
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const q = (query || "").trim();
+      if (!q) return safe;
+      const keywords = q.split(/\s+/).filter(Boolean);
+      if (!keywords.length) return safe;
+      const pattern = new RegExp(`(${keywords.map(escapeRegExp).join("|")})`, "gi");
+      return safe.replace(pattern, "<mark>$1</mark>");
+    }
+
+    function matchesSearch(promo, query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return true;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const status = getPromoStatus(promo);
+      const haystack = [
+        promo.name,
+        promo.startDate,
+        promo.endDate,
+        promo.dateText,
+        formatPromoDateRange(promo),
+        promo.category,
+        promo.content,
+        promo.eligible,
+        promo.notes,
+        promo.stackable,
+        promo.posAction,
+        promo.redemption,
+        promo.script,
+        promo.refImageCaption,
+        status.label
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return tokens.every((t) => haystack.includes(t));
+    }
+
+    function renderQuickTags() {
+      const tagSet = new Set();
+      promos.forEach((p) => {
+        if (p.category) tagSet.add(p.category);
+      });
+      ["熱紅酒", "霜淇淋", "聖誕", "服務費", "不可併用"].forEach((t) => tagSet.add(t));
+
+      const container = document.getElementById("quickTags");
+      const chips = Array.from(tagSet)
+        .slice(0, 8)
+        .map(
+          (tag) =>
+            `<button type="button" class="chip" onclick="applyQuickTag('${escapeHtml(tag)}')">#${escapeHtml(tag)}</button>`
+        )
+        .join("");
+
+      container.innerHTML = `<span class="quick-tags-label">常用關鍵字：</span>${chips}`;
+    }
+
+    function applyQuickTag(tag) {
+      const input = document.getElementById("searchInput");
+      input.value = tag;
+      searchQuery = tag;
+      updateClearBtn();
+      render();
+    }
+
+    function getStackableBadge(val) {
+      if (val === "不可併用") return `<span class="badge badge-stack-no">❌ 不可併用</span>`;
+      if (val === "可併用") return `<span class="badge badge-stack-yes">✅ 可併用</span>`;
+      if (val === "部分可併用") return `<span class="badge badge-stack-tbd">🔸 部分可併用</span>`;
+      return `<span class="badge badge-stack-tbd">⚠️ 併用規則待確認</span>`;
+    }
+
+    function isRecentlyUpdated(updatedAt) {
+      if (!updatedAt) return false;
+      const t = new Date(updatedAt).getTime();
+      if (Number.isNaN(t)) return false;
+      return Date.now() - t <= 3 * 24 * 60 * 60 * 1000;
+    }
+
+    function formatUpdatedAt(updatedAt) {
+      if (!updatedAt) return "";
+      const d = new Date(updatedAt);
+      if (Number.isNaN(d.getTime())) return "";
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${d.getFullYear()}/${m}/${day} ${hh}:${mm}`;
+    }
+
+    function isSafeImageSrc(src) {
+      if (!src || typeof src !== "string") return false;
+      const trimmed = src.trim();
+      return /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed) || /^https?:\/\//i.test(trimmed);
+    }
+
+    function buildCardHtml(promo) {
+      const status = getPromoStatus(promo);
+      const q = searchQuery;
+      const recentlyUpdated = isRecentlyUpdated(promo.updatedAt);
+
+      const hasPos = Boolean(promo.posAction && promo.posAction.trim());
+      const hasRedemption = Boolean(promo.redemption && promo.redemption.trim());
+      const hasScript = Boolean(promo.script && promo.script.trim());
+      const hasRefImage = isSafeImageSrc(promo.refImage);
+
+      return `
+        <article class="promo-card status-${status.code}">
+          <div class="card-head">
+            <div>
+              <div class="badges">
+                <span class="badge badge-${status.code}">${status.label} · ${escapeHtml(status.subLabel)}</span>
+                ${status.isUrgent ? `<span class="badge badge-urgent">⏰ 即將結束</span>` : ""}
+                ${recentlyUpdated ? `<span class="badge badge-new">🆕 剛更新</span>` : ""}
+                ${promo.category ? `<span class="badge badge-cat">${highlightText(promo.category, q)}</span>` : ""}
+                ${getStackableBadge(promo.stackable)}
+              </div>
+              <h2 class="card-title">${highlightText(promo.name, q)}</h2>
+              <div class="card-date">📅 ${highlightText(formatPromoDateRange(promo), q)}</div>
+            </div>
+
+            <div class="card-admin-actions">
+              <button type="button" class="btn btn-sm" onclick="openPromoModal('${escapeHtml(promo.id)}')">✏️ 編輯</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deletePromo('${escapeHtml(promo.id)}')">🗑️ 刪除</button>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="field-box">
+              <div class="field-label">🎁 活動內容</div>
+              <div class="field-value">${highlightText(promo.content, q)}</div>
+            </div>
+
+            <div class="field-box">
+              <div class="field-label">👥 適用人員</div>
+              <div class="field-value">${
+                promo.eligible && promo.eligible.trim()
+                  ? highlightText(promo.eligible, q)
+                  : '<span class="empty-hint">尚未填寫</span>'
+              }</div>
+            </div>
+
+            <div class="field-box full warn">
+              <div class="field-label">⚠️ 注意事項</div>
+              <div class="field-value">${
+                promo.notes && promo.notes.trim()
+                  ? highlightText(promo.notes, q)
+                  : '<span class="empty-hint">無特別注意事項</span>'
+              }</div>
+            </div>
+
+            <div class="field-box ops">
+              <div class="field-label">🖥️ POS 結帳按法</div>
+              <div class="field-value">${
+                hasPos
+                  ? highlightText(promo.posAction, q)
+                  : '<span class="empty-hint">尚未填寫（可於管理模式編輯）</span>'
+              }</div>
+            </div>
+
+            <div class="field-box ops">
+              <div class="field-label">✅ 核銷／確認方式</div>
+              <div class="field-value">${
+                hasRedemption
+                  ? highlightText(promo.redemption, q)
+                  : '<span class="empty-hint">尚未填寫（可於管理模式編輯）</span>'
+              }</div>
+            </div>
+
+            ${
+              hasScript
+                ? `<div class="field-box full script-box">
+                    <div class="field-label">💬 外場推薦話術</div>
+                    <div class="field-value">${highlightText(promo.script, q)}</div>
+                  </div>`
+                : ""
+            }
+
+            ${
+              hasRefImage
+                ? `<div class="field-box full photo-box">
+                    <div class="field-label">🖼️ 憑券／實體憑證參考照片</div>
+                    <div class="ref-photo-row">
+                      <img
+                        src="${escapeHtml(promo.refImage)}"
+                        class="ref-photo-thumb"
+                        alt="${escapeHtml(promo.refImageCaption || promo.name)}"
+                        onclick="openLightbox('${escapeHtml(promo.id)}')"
+                      />
+                      <div class="ref-photo-info">
+                        <div class="ref-photo-caption">${
+                          promo.refImageCaption && promo.refImageCaption.trim()
+                            ? highlightText(promo.refImageCaption, q)
+                            : "點擊縮圖可放大核對實體憑證樣式"
+                        }</div>
+                        <button type="button" class="btn btn-sm ref-photo-zoom-btn" onclick="openLightbox('${escapeHtml(promo.id)}')">🔍 放大檢視憑證</button>
+                      </div>
+                    </div>
+                  </div>`
+                : `<button type="button" class="admin-upload-prompt" onclick="openPromoModal('${escapeHtml(promo.id)}', true)">📷 尚未上傳「憑券／實體憑證」參考照片 — 點此快速上傳</button>`
+            }
+          </div>
+
+          ${
+            promo.updatedAt
+              ? `<div class="card-meta">最後更新：${escapeHtml(formatUpdatedAt(promo.updatedAt))}</div>`
+              : ""
+          }
+        </article>
+      `;
+    }
+
+    function render() {
+      // Update store name, house rules & today
+      document.getElementById("storeNameDisplay").textContent = storeName;
+      document.title = `${storeName}｜員工活動速查表`;
+
+      const rulesBanner = document.getElementById("houseRulesBanner");
+      const rulesDisplay = document.getElementById("houseRulesDisplay");
+      if (houseRules && houseRules.trim()) {
+        rulesBanner.style.display = "flex";
+        rulesDisplay.textContent = houseRules.trim();
+      } else {
+        rulesBanner.style.display = "none";
+      }
+
+      const today = getLocalToday();
+      const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+      document.getElementById("todayDisplay").textContent =
+        `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, "0")}/${String(today.getDate()).padStart(2, "0")}（週${weekdays[today.getDay()]}）`;
+
+      // Counts based on search results
+      const searched = promos.filter((p) => matchesSearch(p, searchQuery));
+      const counts = { all: searched.length, active: 0, upcoming: 0, expired: 0 };
+      searched.forEach((p) => {
+        counts[getPromoStatus(p).code]++;
+      });
+
+      document.getElementById("count-all").textContent = counts.all;
+      document.getElementById("count-active").textContent = counts.active;
+      document.getElementById("count-upcoming").textContent = counts.upcoming;
+      document.getElementById("count-expired").textContent = counts.expired;
+
+      // Filter by tab
+      const filtered = searched.filter((p) => {
+        if (statusFilter === "all") return true;
+        return getPromoStatus(p).code === statusFilter;
+      });
+
+      const sorted = sortPromos(filtered);
+      const container = document.getElementById("promoContainer");
+
+      if (!sorted.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>找不到符合條件的活動</h3>
+            <p>請嘗試更換關鍵字或切換上方狀態篩選。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const currentItems = sorted.filter((p) => getPromoStatus(p).code !== "expired");
+      const expiredItems = sorted.filter((p) => getPromoStatus(p).code === "expired");
+
+      let html = "";
+      if (currentItems.length) {
+        html += `<div class="card-list">${currentItems.map(buildCardHtml).join("")}</div>`;
+      }
+      if (expiredItems.length) {
+        if (currentItems.length || statusFilter === "all") {
+          html += `<div class="section-divider">已失效活動（時間已過，僅供查閱參考）</div>`;
+        }
+        html += `<div class="card-list">${expiredItems.map(buildCardHtml).join("")}</div>`;
+      }
+
+      container.innerHTML = html;
+      renderQuickTags();
+    }
+
+    function setStatusFilter(filter) {
+      statusFilter = filter;
+      document.querySelectorAll("#statusTabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      render();
+    }
+
+    function updateClearBtn() {
+      document.getElementById("searchClearBtn").classList.toggle("show", searchQuery.length > 0);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      searchQuery = "";
+      updateClearBtn();
+      render();
+      input.focus();
+    }
+
+    // Admin & Modals
+    function handleAdminToggle() {
+      if (isAdmin) {
+        lockAdmin();
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinError").textContent = "";
+        openModal("pinModal");
+        setTimeout(() => document.getElementById("pinInput").focus(), 60);
+      }
+    }
+
+    function submitPin(e) {
+      e.preventDefault();
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        isAdmin = true;
+        document.body.classList.add("admin-unlocked");
+        document.getElementById("adminBar").classList.add("show");
+        document.getElementById("adminStatusBadge").style.display = "inline-block";
+        document.getElementById("adminToggleBtn").textContent = "🔒 鎖定管理";
+        document.getElementById("adminToggleBtn").classList.remove("btn-primary");
+        closeModal("pinModal");
+        showToast("已進入管理員模式");
+      } else {
+        document.getElementById("pinError").textContent = "密碼錯誤，請重新輸入";
+        document.getElementById("pinInput").select();
+      }
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      document.body.classList.remove("admin-unlocked");
+      document.getElementById("adminBar").classList.remove("show");
+      document.getElementById("adminStatusBadge").style.display = "none";
+      document.getElementById("adminToggleBtn").textContent = "🔒 管理員登入";
+      document.getElementById("adminToggleBtn").classList.add("btn-primary");
+      showToast("已鎖定，返回員工速查模式");
+    }
+
+    function requireAdmin() {
+      if (!isAdmin) {
+        handleAdminToggle();
+        return false;
+      }
+      return true;
+    }
+
+    function setFormPhoto(dataUrl, infoText = "已載入參考照片") {
+      const hidden = document.getElementById("fRefImageData");
+      const wrap = document.getElementById("photoPreviewWrap");
+      const img = document.getElementById("photoPreviewImg");
+      const meta = document.getElementById("photoPreviewMeta");
+      const rmBtn = document.getElementById("removePhotoBtn");
+
+      if (isSafeImageSrc(dataUrl)) {
+        hidden.value = dataUrl;
+        img.src = dataUrl;
+        meta.textContent = infoText;
+        wrap.classList.add("show");
+        rmBtn.style.display = "inline-flex";
+      } else {
+        hidden.value = "";
+        img.removeAttribute("src");
+        wrap.classList.remove("show");
+        rmBtn.style.display = "none";
+      }
+    }
+
+    function clearFormPhoto() {
+      document.getElementById("fRefImageFile").value = "";
+      setFormPhoto("");
+    }
+
+    function compressImageFile(file, maxEdge = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("讀取圖片失敗"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("不支援的圖片格式"));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxEdge || height > maxEdge) {
+              const scale = Math.min(maxEdge / width, maxEdge / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            const compressed = canvas.toDataURL("image/jpeg", quality);
+            resolve({ dataUrl: compressed, width, height });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFileChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        alert("請選擇圖片檔案（JPG、PNG、WEBP 等）");
+        e.target.value = "";
+        return;
+      }
+      try {
+        const { dataUrl, width, height } = await compressImageFile(file);
+        const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+        setFormPhoto(dataUrl, `已完成壓縮（${width}×${height}，約 ${kb} KB）`);
+        showToast("已載入憑證參考照片");
+      } catch (err) {
+        alert(err.message || "圖片處理失敗");
+      } finally {
+        e.target.value = "";
+      }
+    }
+
+    function openLightbox(id) {
+      const target = promos.find((p) => p.id === id);
+      if (!target || !isSafeImageSrc(target.refImage)) return;
+      document.getElementById("lightboxTitle").textContent = `${target.name}｜憑證參考照片`;
+      document.getElementById("lightboxImg").src = target.refImage;
+      document.getElementById("lightboxCaption").textContent =
+        target.refImageCaption && target.refImageCaption.trim()
+          ? target.refImageCaption.trim()
+          : target.redemption || "";
+      openModal("lightboxModal");
+    }
+
+    function openPromoModal(id = "", focusPhoto = false) {
+      if (!requireAdmin()) return;
+
+      const form = document.getElementById("promoForm");
+      form.reset();
+      document.getElementById("promoId").value = "";
+      clearFormPhoto();
+
+      if (id) {
+        const target = promos.find((p) => p.id === id);
+        if (!target) return;
+        document.getElementById("promoModalTitle").textContent = "編輯活動";
+        document.getElementById("promoId").value = target.id;
+        document.getElementById("fName").value = target.name || "";
+        document.getElementById("fStartDate").value = target.startDate || "";
+        document.getElementById("fEndDate").value = target.endDate || "";
+        document.getElementById("fDateText").value = target.dateText || "";
+        document.getElementById("fCategory").value = target.category || "";
+        document.getElementById("fContent").value = target.content || "";
+        document.getElementById("fEligible").value = target.eligible || "";
+        document.getElementById("fNotes").value = target.notes || "";
+        document.getElementById("fStackable").value = target.stackable || "待確認";
+        document.getElementById("fPosAction").value = target.posAction || "";
+        document.getElementById("fRedemption").value = target.redemption || "";
+        document.getElementById("fScript").value = target.script || "";
+        document.getElementById("fRefImageCaption").value = target.refImageCaption || "";
+        if (isSafeImageSrc(target.refImage)) {
+          setFormPhoto(target.refImage, "已儲存的憑證參考照片");
+        }
+      } else {
+        document.getElementById("promoModalTitle").textContent = "新增活動";
+        document.getElementById("fStackable").value = "不可併用";
+      }
+
+      openModal("promoModal");
+      setTimeout(() => {
+        if (focusPhoto) {
+          document.getElementById("photoSectionAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          document.getElementById("fName").focus();
+        }
+      }, 60);
+    }
+
+    function savePromo(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+
+      const id = document.getElementById("promoId").value;
+      const startDate = document.getElementById("fStartDate").value;
+      const endDate = document.getElementById("fEndDate").value;
+
+      if (startDate && endDate && startDate > endDate) {
+        alert("結束日期不可早於開始日期，請重新確認！");
+        return;
+      }
+
+      const rawImg = document.getElementById("fRefImageData").value.trim();
+      const item = {
+        id: id || `promo-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: document.getElementById("fName").value.trim(),
+        startDate,
+        endDate,
+        dateText: document.getElementById("fDateText").value.trim(),
+        category: document.getElementById("fCategory").value.trim(),
+        content: document.getElementById("fContent").value.trim(),
+        eligible: document.getElementById("fEligible").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        stackable: document.getElementById("fStackable").value,
+        posAction: document.getElementById("fPosAction").value.trim(),
+        redemption: document.getElementById("fRedemption").value.trim(),
+        script: document.getElementById("fScript").value.trim(),
+        refImage: isSafeImageSrc(rawImg) ? rawImg : "",
+        refImageCaption: document.getElementById("fRefImageCaption").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      const prevPromos = promos;
+      if (id) {
+        promos = promos.map((p) => (p.id === id ? item : p));
+      } else {
+        promos = [...promos, item];
+      }
+
+      if (!saveState()) {
+        promos = prevPromos;
+        return;
+      }
+
+      showToast(id ? "已更新活動內容" : "已新增活動");
+      closeModal("promoModal");
+      render();
+    }
+
+    function deletePromo(id) {
+      if (!requireAdmin()) return;
+      const target = promos.find((p) => p.id === id);
+      if (!target) return;
+      if (!confirm(`確定要刪除「${target.name}」嗎？`)) return;
+
+      promos = promos.filter((p) => p.id !== id);
+      saveState();
+      render();
+      showToast("已刪除活動");
+    }
+
+    function openSettingsModal(focusRules = false) {
+      if (!requireAdmin()) return;
+      document.getElementById("sStoreName").value = storeName;
+      document.getElementById("sHouseRules").value = houseRules;
+      openModal("settingsModal");
+      if (focusRules) {
+        setTimeout(() => document.getElementById("sHouseRules").focus(), 60);
+      }
+    }
+
+    function saveStoreName() {
+      if (!requireAdmin()) return;
+      const val = document.getElementById("sStoreName").value.trim();
+      if (!val) {
+        alert("店面名稱不可為空白");
+        return;
+      }
+      storeName = val;
+      if (saveState()) {
+        render();
+        showToast("已更新店面名稱");
+      }
+    }
+
+    function saveHouseRules() {
+      if (!requireAdmin()) return;
+      houseRules = document.getElementById("sHouseRules").value.trim();
+      if (saveState()) {
+        render();
+        showToast("已更新全店共用鐵則");
+      }
+    }
+
+    function exportData() {
+      if (!requireAdmin()) return;
+      const payload = {
+        storeName,
+        houseRules,
+        exportedAt: new Date().toISOString(),
+        promos
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = getLocalToday();
+      const stamp = `${today.getFullYear()}${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`;
+      a.href = url;
+      a.download = `${storeName}_活動速查備份_${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已匯出備份檔案");
+    }
+
+    function importData(e) {
+      if (!requireAdmin()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const importedPromos = Array.isArray(parsed) ? parsed : parsed.promos;
+          if (!Array.isArray(importedPromos)) throw new Error("格式錯誤");
+          if (parsed.storeName && typeof parsed.storeName === "string") {
+            storeName = parsed.storeName.trim() || storeName;
+          }
+          if (typeof parsed.houseRules === "string") {
+            houseRules = parsed.houseRules;
+          }
+          promos = importedPromos;
+          if (saveState()) {
+            render();
+            closeModal("settingsModal");
+            showToast(`成功匯入 ${promos.length} 筆活動`);
+          }
+        } catch (err) {
+          alert("匯入失敗：檔案格式不正確");
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultData() {
+      if (!requireAdmin()) return;
+      if (!confirm("確定要還原回預設的 2 筆活動與全店鐵則嗎？目前的修改將會被覆蓋。")) return;
+      storeName = DEFAULT_STORE_NAME;
+      houseRules = DEFAULT_HOUSE_RULES;
+      promos = structuredClone(DEFAULT_PROMOS);
+      saveState();
+      render();
+      closeModal("settingsModal");
+      showToast("已還原預設資料");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // Event listeners
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      updateClearBtn();
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["pinModal", "promoModal", "settingsModal", "lightboxModal"].forEach(closeModal);
+      }
+    });
+
+    // Init
+    loadState();
+    render();
+  </script>
+</body>
+</html>
